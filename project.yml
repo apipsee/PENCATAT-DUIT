@@ -18,6 +18,11 @@ targets:
       - path: CatatanDuit
     info:
       path: Info.plist
+      properties:
+        CFBundleDisplayName: CADUT
+        CFBundleName: CADUT
+        CFBundleShortVersionString: 1.0.2
+        CFBundleVersion: 3
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: id.catatan.duit
