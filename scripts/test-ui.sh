@@ -42,6 +42,7 @@ do
   sleep 2
   xcrun simctl io "$DEVICE_ID" screenshot "build/screenshots/$NAME.png"
 
+  set +e
   xcodebuild \
     -project "$PROJECT" \
     -scheme "$TEST_SCHEME" \
@@ -51,7 +52,14 @@ do
     -only-testing:CatatanDuitUITests/CatatanDuitUITests/testControlsTransactionAndScrolling \
     CODE_SIGNING_ALLOWED=NO \
     test
+  TEST_STATUS=$?
+  set -e
 
+  xcrun simctl io "$DEVICE_ID" screenshot "build/screenshots/$NAME-after-test.png"
   xcrun simctl shutdown "$DEVICE_ID" || true
   xcrun simctl delete "$DEVICE_ID"
+
+  if [ "$TEST_STATUS" -ne 0 ]; then
+    exit "$TEST_STATUS"
+  fi
 done

@@ -28,22 +28,27 @@ final class CatatanDuitUITests: XCTestCase {
         let add = app.buttons["add-transaction-button"]
         XCTAssertTrue(add.waitForExistence(timeout: 5))
         XCTAssertTrue(add.isHittable)
-        add.tap()
+        for index in 1...10 {
+            add.tap()
+            let amount = app.textFields["Contoh: 25000"]
+            XCTAssertTrue(amount.waitForExistence(timeout: 5))
+            amount.tap()
+            amount.typeText("\(index * 25000)")
+            app.buttons["Simpan"].tap()
+            XCTAssertTrue(app.buttons["transaction-row"].firstMatch.waitForExistence(timeout: 5))
+        }
 
-        let amount = app.textFields["Contoh: 25000"]
-        XCTAssertTrue(amount.waitForExistence(timeout: 5))
-        amount.tap()
-        amount.typeText("25000")
-        app.buttons["Simpan"].tap()
+        XCTAssertGreaterThan(app.buttons["transaction-row"].count, 1)
+        app.swipeUp()
+        app.swipeUp()
 
         let row = app.buttons["transaction-row"].firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertTrue(row.exists)
         XCTAssertTrue(row.isHittable)
         row.tap()
         XCTAssertTrue(app.navigationBars["Ubah transaksi"].waitForExistence(timeout: 5))
         app.buttons["Batal"].tap()
 
-        app.swipeUp()
         XCTAssertTrue(app.buttons["add-transaction-button"].isHittable)
     }
 }

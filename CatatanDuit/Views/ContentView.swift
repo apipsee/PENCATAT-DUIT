@@ -33,14 +33,16 @@ struct ContentView: View {
     }
 
     var body: some View {
-        ZStack {
+        GeometryReader { geometry in
+            let compact = geometry.size.width < 400
+            ZStack {
             LinearGradient(colors: [palette.backgroundTop, palette.backgroundBottom],
                            startPoint: .topLeading, endPoint: .bottomTrailing)
                 .ignoresSafeArea()
 
             ScrollView {
                 VStack(spacing: 18) {
-                    header
+                    header(compact: compact)
                     balanceCard
                     monthSelector
                     filters
@@ -48,14 +50,15 @@ struct ContentView: View {
                 }
                 .frame(maxWidth: 560)
                 .frame(maxWidth: .infinity)
-                .padding(.horizontal, 20)
+                .padding(.horizontal, compact ? 16 : 20)
                 .padding(.top, 12)
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                LinearGradient(colors: [palette.backgroundBottom.opacity(0), palette.backgroundBottom],
-                               startPoint: .top, endPoint: .bottom)
-                    .overlay(alignment: .bottom) {
-                        Button {
+                ZStack(alignment: .bottom) {
+                    LinearGradient(colors: [palette.backgroundBottom.opacity(0), palette.backgroundBottom],
+                                   startPoint: .top, endPoint: .bottom)
+                        .allowsHitTesting(false)
+                    Button {
                             editorTransaction = nil
                             showingEditor = true
                         } label: {
@@ -77,10 +80,11 @@ struct ContentView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("add-transaction-button")
-                        .padding(.horizontal, 20)
+                        .padding(.horizontal, compact ? 16 : 20)
                         .padding(.top, 20)
                         .padding(.bottom, 12)
                     }
+                }
             }
         }
         .sheet(isPresented: $showingEditor) {
@@ -110,23 +114,23 @@ struct ContentView: View {
         }
     }
 
-    private var header: some View {
-        HStack(alignment: .top, spacing: 10) {
+    private func header(compact: Bool) -> some View {
+        HStack(alignment: .top, spacing: compact ? 6 : 10) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Catatan Duit")
-                    .font(.custom("Righteous-Regular", size: 26))
+                    .font(.custom("Righteous-Regular", size: compact ? 23 : 26))
                     .foregroundStyle(palette.ink)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
                 Text("Uang tercatat, hidup lebih tenang.")
-                    .font(.custom("Righteous-Regular", size: 12))
+                    .font(.custom("Righteous-Regular", size: compact ? 10.5 : 12))
                     .foregroundStyle(palette.muted)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
             }
-            .padding(.leading, 6)
+            .padding(.leading, compact ? 2 : 6)
 
-            Spacer(minLength: 4)
+            Spacer(minLength: 2)
 
             HeaderIconButton(systemName: store.isDarkMode ? "sun.max" : "moon.fill",
                              accessibilityLabel: "Ganti tema terang/gelap",
