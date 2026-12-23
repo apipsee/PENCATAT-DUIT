@@ -39,6 +39,16 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: CatatanDuit
 schemes:
+  CatatanDuitUITests:
+    build:
+      targets:
+        CatatanDuit: all
+        CatatanDuitUITests: all
+    run:
+      config: Debug
+    test:
+      targets:
+        CatatanDuitUITests: [test]
   CatatanDuit:
     build:
       targets:

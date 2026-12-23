@@ -2,12 +2,13 @@
 set -euo pipefail
 
 PROJECT="$PWD/CatatanDuit.xcodeproj"
-SCHEME="CatatanDuit"
+APP_SCHEME="CatatanDuit"
+TEST_SCHEME="CatatanDuitUITests"
 APP_PATH="$PWD/build/SimulatorBuild/Build/Products/Debug-iphonesimulator/CatatanDuit.app"
 
 xcodebuild \
   -project "$PROJECT" \
-  -scheme "$SCHEME" \
+  -scheme "$APP_SCHEME" \
   -configuration Debug \
   -sdk iphonesimulator \
   -destination 'generic/platform=iOS Simulator' \
@@ -43,7 +44,7 @@ do
 
   xcodebuild \
     -project "$PROJECT" \
-    -scheme "$SCHEME" \
+    -scheme "$TEST_SCHEME" \
     -configuration Debug \
     -destination "platform=iOS Simulator,id=$DEVICE_ID" \
     -derivedDataPath "build/UITest-$NAME" \
