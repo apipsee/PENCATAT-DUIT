@@ -17,10 +17,10 @@ struct MenuView: View {
                             .frame(width: 56, height: 56)
                             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("Catatan Duit")
+                            Text("CADUT")
                                 .font(.custom("Righteous-Regular", size: 20))
                                 .foregroundStyle(palette.ink)
-                            Text("Versi 1.0.0")
+                            Text("Versi 1.0.2")
                                 .font(.system(size: 13))
                                 .foregroundStyle(palette.muted)
                         }

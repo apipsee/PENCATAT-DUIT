@@ -117,7 +117,7 @@ struct ContentView: View {
     private func header(compact: Bool) -> some View {
         HStack(alignment: .top, spacing: compact ? 6 : 10) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Catatan Duit")
+                Text("CADUT")
                     .font(.custom("Righteous-Regular", size: compact ? 23 : 26))
                     .foregroundStyle(palette.ink)
                     .lineLimit(1)
