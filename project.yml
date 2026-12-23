@@ -26,6 +26,18 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         SUPPORTS_MACCATALYST: NO
         ENABLE_USER_SCRIPT_SANDBOXING: YES
+  CatatanDuitUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: CatatanDuitUITests
+    dependencies:
+      - target: CatatanDuit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: id.catatan.duit.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: CatatanDuit
 schemes:
   CatatanDuit:
     build:
@@ -35,3 +47,6 @@ schemes:
       config: Debug
     archive:
       config: Release
+    test:
+      targets:
+        CatatanDuitUITests: [test]

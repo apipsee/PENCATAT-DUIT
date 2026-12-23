@@ -76,6 +76,7 @@ struct ContentView: View {
                                 .shadow(color: Color(hex: 0x6D28D9).opacity(0.28), radius: 18, y: 10)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("add-transaction-button")
                         .padding(.horizontal, 20)
                         .padding(.top, 20)
                         .padding(.bottom, 12)
@@ -324,6 +325,7 @@ private struct TransactionRow: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("transaction-row")
         .contextMenu {
             Button("Ubah", action: onEdit)
             Button("Hapus", role: .destructive, action: onDelete)
