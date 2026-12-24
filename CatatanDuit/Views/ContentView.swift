@@ -35,23 +35,24 @@ struct ContentView: View {
     var body: some View {
         GeometryReader { geometry in
             let compact = geometry.size.width < 400
+            let scale = min(max(geometry.size.width / 375, 0.86), 1.18)
             ZStack {
             LinearGradient(colors: [palette.backgroundTop, palette.backgroundBottom],
                            startPoint: .topLeading, endPoint: .bottomTrailing)
                 .ignoresSafeArea()
 
             ScrollView {
-                VStack(spacing: 18) {
-                    header(compact: compact)
-                    balanceCard
-                    monthSelector
-                    filters
-                    transactionList
+                VStack(spacing: 18 * scale) {
+                    header(compact: compact, scale: scale)
+                    balanceCard(scale: scale)
+                    monthSelector(scale: scale)
+                    filters(scale: scale)
+                    transactionList(scale: scale)
                 }
                 .frame(maxWidth: 560)
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, compact ? 16 : 20)
-                .padding(.top, 12)
+                .padding(.top, 12 * scale)
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 ZStack(alignment: .bottom) {
@@ -63,17 +64,17 @@ struct ContentView: View {
                             showingEditor = true
                         } label: {
                             Text("＋  Catat transaksi")
-                                .font(.system(size: 16, weight: .bold))
+                                .font(.system(size: 16 * scale, weight: .bold))
                                 .foregroundStyle(.white)
                                 .frame(maxWidth: 560)
-                                .padding(.vertical, 17)
+                                .padding(.vertical, 17 * scale)
                                 .background(
                                     LinearGradient(colors: [Color(hex: 0xC9A7FF), Color(hex: 0x7C3AED)],
                                                    startPoint: .leading, endPoint: .trailing),
-                                    in: RoundedRectangle(cornerRadius: 22)
+                                    in: RoundedRectangle(cornerRadius: 22 * scale)
                                 )
                                 .overlay(
-                                    RoundedRectangle(cornerRadius: 22)
+                                    RoundedRectangle(cornerRadius: 22 * scale)
                                         .stroke(Color.white.opacity(0.45), lineWidth: 1)
                                 )
                                 .shadow(color: Color(hex: 0x6D28D9).opacity(0.28), radius: 18, y: 10)
@@ -114,21 +115,21 @@ struct ContentView: View {
         }
     }
 
-    private func header(compact: Bool) -> some View {
-        HStack(alignment: .top, spacing: compact ? 6 : 10) {
-            VStack(alignment: .leading, spacing: 4) {
+    private func header(compact: Bool, scale: CGFloat) -> some View {
+        HStack(alignment: .top, spacing: (compact ? 6 : 10) * scale) {
+            VStack(alignment: .leading, spacing: 4 * scale) {
                 Text("CADUT")
-                    .font(.custom("Righteous-Regular", size: compact ? 23 : 26))
+                    .font(.custom("Righteous-Regular", size: (compact ? 23 : 26) * scale))
                     .foregroundStyle(palette.ink)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
                 Text("Uang tercatat, hidup lebih tenang.")
-                    .font(.custom("Righteous-Regular", size: compact ? 10.5 : 12))
+                    .font(.custom("Righteous-Regular", size: (compact ? 10.5 : 12) * scale))
                     .foregroundStyle(palette.muted)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
             }
-            .padding(.leading, compact ? 2 : 6)
+            .padding(.leading, (compact ? 2 : 6) * scale)
 
             Spacer(minLength: 2)
 
@@ -144,54 +145,54 @@ struct ContentView: View {
         }
     }
 
-    private var balanceCard: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            VStack(alignment: .leading, spacing: 6) {
+    private func balanceCard(scale: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 18 * scale) {
+            VStack(alignment: .leading, spacing: 6 * scale) {
                 Text("SALDO BULAN INI")
-                    .font(.system(size: 11, weight: .bold))
-                    .tracking(1.4)
+                    .font(.system(size: 11 * scale, weight: .bold))
+                    .tracking(1.4 * scale)
                     .foregroundStyle(palette.muted)
                 Text(Money.rupiah(incomeTotal - expenseTotal))
-                    .font(.custom("Righteous-Regular", size: 32))
+                    .font(.custom("Righteous-Regular", size: 32 * scale))
                     .foregroundStyle(palette.ink)
                     .lineLimit(1)
                     .minimumScaleFactor(0.65)
             }
 
-            HStack(spacing: 16) {
-                VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 16 * scale) {
+                VStack(alignment: .leading, spacing: 4 * scale) {
                     Text("PENGELUARAN")
-                        .font(.system(size: 10, weight: .bold))
+                        .font(.system(size: 10 * scale, weight: .bold))
                         .foregroundStyle(palette.muted)
                     Text(Money.rupiah(expenseTotal))
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(size: 15 * scale, weight: .semibold))
                         .foregroundStyle(palette.expense)
                 }
                 Spacer()
-                VStack(alignment: .trailing, spacing: 4) {
+                VStack(alignment: .trailing, spacing: 4 * scale) {
                     Text("PEMASUKAN")
-                        .font(.system(size: 10, weight: .bold))
+                        .font(.system(size: 10 * scale, weight: .bold))
                         .foregroundStyle(palette.muted)
                     Text(Money.rupiah(incomeTotal))
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(size: 15 * scale, weight: .semibold))
                         .foregroundStyle(palette.income)
                 }
             }
         }
-        .padding(20)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .padding(20 * scale)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 26 * scale, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 26, style: .continuous)
+            RoundedRectangle(cornerRadius: 26 * scale, style: .continuous)
                 .stroke(palette.stroke, lineWidth: 1)
         )
-        .shadow(color: palette.purple.opacity(0.12), radius: 24, y: 12)
+        .shadow(color: palette.purple.opacity(0.12), radius: 24 * scale, y: 12 * scale)
     }
 
-    private var monthSelector: some View {
-        HStack(spacing: 12) {
+    private func monthSelector(scale: CGFloat) -> some View {
+        HStack(spacing: 12 * scale) {
             Button { changeMonth(-1) } label: {
                 Image(systemName: "chevron.left")
-                    .font(.system(size: 16, weight: .bold))
+                    .font(.system(size: 16 * scale, weight: .bold))
                     .foregroundStyle(palette.muted)
                     .frame(width: 44, height: 44)
                     .background(palette.control, in: Circle())
@@ -200,13 +201,13 @@ struct ContentView: View {
             .accessibilityLabel("Bulan sebelumnya")
 
             Text(Money.monthLabel(selectedMonth))
-                .font(.custom("Righteous-Regular", size: 18))
+                .font(.custom("Righteous-Regular", size: 18 * scale))
                 .foregroundStyle(palette.ink)
                 .frame(maxWidth: .infinity)
 
             Button { changeMonth(1) } label: {
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 16, weight: .bold))
+                    .font(.system(size: 16 * scale, weight: .bold))
                     .foregroundStyle(palette.muted)
                     .frame(width: 44, height: 44)
                     .background(palette.control, in: Circle())
@@ -216,31 +217,31 @@ struct ContentView: View {
         }
     }
 
-    private var filters: some View {
-        HStack(spacing: 8) {
-            FilterChip(title: "Semua", active: filter == nil, palette: palette) { filter = nil }
-            FilterChip(title: "Keluar", active: filter == .expense, palette: palette) { filter = .expense }
-            FilterChip(title: "Masuk", active: filter == .income, palette: palette) { filter = .income }
+    private func filters(scale: CGFloat) -> some View {
+        HStack(spacing: 8 * scale) {
+            FilterChip(title: "Semua", active: filter == nil, palette: palette, scale: scale) { filter = nil }
+            FilterChip(title: "Keluar", active: filter == .expense, palette: palette, scale: scale) { filter = .expense }
+            FilterChip(title: "Masuk", active: filter == .income, palette: palette, scale: scale) { filter = .income }
         }
     }
 
-    private var transactionList: some View {
-        VStack(alignment: .leading, spacing: 12) {
+    private func transactionList(scale: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 12 * scale) {
             Text("Catatan")
-                .font(.custom("Righteous-Regular", size: 18))
+                .font(.custom("Righteous-Regular", size: 18 * scale))
                 .foregroundStyle(palette.ink)
-                .padding(.top, 4)
+                .padding(.top, 4 * scale)
 
             if visibleTransactions.isEmpty {
                 Text(filter == nil ? "Belum ada transaksi bulan ini." : "Belum ada transaksi untuk filter ini.")
-                    .font(.system(size: 14))
+                    .font(.system(size: 14 * scale))
                     .foregroundStyle(palette.muted)
-                    .padding(.vertical, 24)
+                    .padding(.vertical, 24 * scale)
                     .frame(maxWidth: .infinity)
             } else {
-                LazyVStack(spacing: 10) {
+                LazyVStack(spacing: 10 * scale) {
                     ForEach(visibleTransactions) { transaction in
-                        TransactionRow(transaction: transaction, palette: palette) {
+                        TransactionRow(transaction: transaction, palette: palette, scale: scale) {
                             editorTransaction = transaction
                             showingEditor = true
                         } onDelete: {
@@ -270,15 +271,16 @@ private struct FilterChip: View {
     let title: String
     let active: Bool
     let palette: Palette
+    let scale: CGFloat
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 13, weight: .semibold))
+                .font(.system(size: 13 * scale, weight: .semibold))
                 .foregroundStyle(active ? .white : palette.muted)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 10)
+                .padding(.vertical, 10 * scale)
                 .background(active ? palette.purple : palette.control, in: Capsule())
                 .overlay(Capsule().stroke(palette.stroke, lineWidth: 1))
         }
@@ -289,6 +291,7 @@ private struct FilterChip: View {
 private struct TransactionRow: View {
     let transaction: Transaction
     let palette: Palette
+    let scale: CGFloat
     let onEdit: () -> Void
     let onDelete: () -> Void
 
@@ -296,21 +299,21 @@ private struct TransactionRow: View {
 
     var body: some View {
         Button(action: onEdit) {
-            HStack(spacing: 12) {
+            HStack(spacing: 12 * scale) {
                 Image(systemName: transaction.type == .expense ? "arrow.up.right" : "arrow.down.left")
-                    .font(.system(size: 15, weight: .bold))
+                    .font(.system(size: 15 * scale, weight: .bold))
                     .foregroundStyle(tint)
                     .frame(width: 40, height: 40)
                     .background(tint.opacity(0.14), in: Circle())
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: 4 * scale) {
                     Text(transaction.category)
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(size: 15 * scale, weight: .semibold))
                         .foregroundStyle(palette.ink)
                     Text(transaction.note.isEmpty
                          ? Money.dateLabel(transaction.date)
                          : "\(Money.dateLabel(transaction.date)) · \(transaction.note)")
-                        .font(.system(size: 12))
+                        .font(.system(size: 12 * scale))
                         .foregroundStyle(palette.muted)
                         .lineLimit(1)
                 }
@@ -318,13 +321,13 @@ private struct TransactionRow: View {
                 Spacer(minLength: 8)
 
                 Text(Money.rupiah(transaction.amount, signed: true))
-                    .font(.system(size: 14, weight: .bold))
+                    .font(.system(size: 14 * scale, weight: .bold))
                     .foregroundStyle(tint)
             }
-            .padding(14)
-            .background(palette.control, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .padding(14 * scale)
+            .background(palette.control, in: RoundedRectangle(cornerRadius: 18 * scale, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                RoundedRectangle(cornerRadius: 18 * scale, style: .continuous)
                     .stroke(palette.stroke, lineWidth: 1)
             )
         }

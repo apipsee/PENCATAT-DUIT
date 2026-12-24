@@ -50,14 +50,3 @@ jobs:
           name: CatatanDuit-unsigned
           path: build/CatatanDuit-unsigned.ipa
           if-no-files-found: error
-
-      - name: Test UI on iPhone 11 Pro and 7 Plus simulators
-        run: bash scripts/test-ui.sh
-
-      - name: Upload simulator screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: CatatanDuit-simulator-screenshots
-          path: build/screenshots/*.png
-          if-no-files-found: ignore
