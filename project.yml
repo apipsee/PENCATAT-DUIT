@@ -55,7 +55,7 @@ schemes:
       config: Debug
     test:
       targets:
-        CatatanDuitUITests
+        - target: local:CatatanDuitUITests
   CatatanDuit:
     build:
       targets:
