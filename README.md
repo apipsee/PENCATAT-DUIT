@@ -37,8 +37,6 @@ Repository ini berisi source iOS native SwiftUI.
 
 ```text
 CatatanDuit/           App, model, storage, theme, views
-CatatanDuitUITests/    UI test simulator
-scripts/               Script pengujian simulator
 .github/workflows/     Build IPA unsigned via GitHub Actions
 ```
 
@@ -47,8 +45,8 @@ scripts/               Script pengujian simulator
 1. Buka tab **Actions**.
 2. Pilih **Build CADUT iOS (unsigned)**.
 3. Jalankan workflow.
-4. Download artifact **CatatanDuit-unsigned**.
-5. Ekstrak `CatatanDuit-unsigned.ipa` dari ZIP.
+4. Download artifact **CADUT-unsigned**.
+5. Ekstrak `CADUT-unsigned.ipa` dari ZIP.
 
 ### Build lokal
 

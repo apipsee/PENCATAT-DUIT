@@ -1,8 +1,11 @@
 .DS_Store
 build/
 DerivedData/
-*.xcuserstate
+*.xcodeproj
+*.xcworkspace
 xcuserdata/
+*.xcuserstate
+*.log
 *.ipa
 *.mobileprovision
 *.p12

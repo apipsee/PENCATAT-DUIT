@@ -42,11 +42,11 @@ jobs:
           mkdir -p build/Payload
           cp -R "$APP_PATH" build/Payload/
           cd build
-          zip -r CatatanDuit-unsigned.ipa Payload
+          zip -r CADUT-unsigned.ipa Payload
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: CatatanDuit-unsigned
-          path: build/CatatanDuit-unsigned.ipa
+          name: CADUT-unsigned
+          path: build/CADUT-unsigned.ipa
           if-no-files-found: error
