@@ -20,7 +20,7 @@ struct MenuView: View {
                             Text("CADUT")
                                 .font(.custom("Righteous-Regular", size: 20))
                                 .foregroundStyle(palette.ink)
-                            Text("Versi 1.0.2")
+                            Text("Versi \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "-")")
                                 .font(.system(size: 13))
                                 .foregroundStyle(palette.muted)
                         }
@@ -34,6 +34,7 @@ struct MenuView: View {
                     Text("Privasi")
                 }
             }
+            .frame(maxWidth: 375)
             .scrollContentBackground(.hidden)
             .background(
                 LinearGradient(colors: [palette.backgroundTop, palette.backgroundBottom],

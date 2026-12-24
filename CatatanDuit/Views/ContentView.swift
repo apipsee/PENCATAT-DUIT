@@ -14,6 +14,11 @@ struct ContentView: View {
     private var palette: Palette { Palette(dark: colorScheme == .dark) }
     private var calendar: Calendar { .current }
 
+    // Target layout: iPhone 11 Pro, 375 × 812 logical points.
+    private enum Layout {
+        static let width: CGFloat = 375
+    }
+
     private var monthlyTransactions: [Transaction] {
         store.transactions.filter { calendar.isDate($0.date, equalTo: selectedMonth, toGranularity: .month) }
     }
@@ -34,8 +39,9 @@ struct ContentView: View {
 
     var body: some View {
         GeometryReader { geometry in
-            let compact = geometry.size.width < 400
-            let scale = min(max(geometry.size.width / 375, 0.86), 1.18)
+            let contentWidth = min(geometry.size.width, Layout.width)
+            let compact = contentWidth < 400
+            let scale: CGFloat = 1
             ZStack {
             LinearGradient(colors: [palette.backgroundTop, palette.backgroundBottom],
                            startPoint: .topLeading, endPoint: .bottomTrailing)
@@ -49,9 +55,8 @@ struct ContentView: View {
                     filters(scale: scale)
                     transactionList(scale: scale)
                 }
-                .frame(maxWidth: 560)
-                .frame(maxWidth: .infinity)
                 .padding(.horizontal, compact ? 16 : 20)
+                .frame(width: contentWidth)
                 .padding(.top, 12 * scale)
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -66,7 +71,7 @@ struct ContentView: View {
                             Text("＋  Catat transaksi")
                                 .font(.system(size: 16 * scale, weight: .bold))
                                 .foregroundStyle(.white)
-                                .frame(maxWidth: 560)
+                                .frame(maxWidth: .infinity)
                                 .padding(.vertical, 17 * scale)
                                 .background(
                                     LinearGradient(colors: [Color(hex: 0xC9A7FF), Color(hex: 0x7C3AED)],
@@ -82,6 +87,7 @@ struct ContentView: View {
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("add-transaction-button")
                         .padding(.horizontal, compact ? 16 : 20)
+                        .frame(width: contentWidth)
                         .padding(.top, 20)
                         .padding(.bottom, 12)
                     }

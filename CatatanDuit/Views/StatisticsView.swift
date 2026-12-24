@@ -20,7 +20,7 @@ struct StatisticsView: View {
                     statsSection(title: "Pemasukan", type: .income, color: palette.income)
                 }
                 .padding(24)
-                .frame(maxWidth: 560)
+                .frame(maxWidth: 375)
                 .frame(maxWidth: .infinity)
             }
             .scrollContentBackground(.hidden)

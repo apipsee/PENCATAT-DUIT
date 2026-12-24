@@ -16,7 +16,7 @@
 | Platform | Versi terbaru | File |
 |---|---|---|
 | Android | v1.3.4 | [APK](https://github.com/apipsee/PENCATAT-DUIT/releases/download/v1.3.4-android/Catatan-Duit-v1.3.4.apk) |
-| iPhone | v1.0.3 | [IPA unsigned](https://github.com/apipsee/PENCATAT-DUIT/releases/download/v1.0.3/CADUT-v1.0.3-unsigned.ipa) |
+| iPhone | v1.0.4 | [IPA unsigned](https://github.com/apipsee/PENCATAT-DUIT/releases/download/v1.0.4/CADUT-v1.0.4-unsigned.ipa) |
 
 Semua versi: [GitHub Releases](https://github.com/apipsee/PENCATAT-DUIT/releases)
 

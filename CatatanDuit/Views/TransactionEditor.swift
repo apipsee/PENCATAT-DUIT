@@ -74,6 +74,7 @@ struct TransactionEditor: View {
                     TextField("Makan siang, gaji, dll.", text: $note)
                 }
             }
+            .frame(maxWidth: 375)
             .scrollContentBackground(.hidden)
             .background(
                 LinearGradient(colors: [palette.backgroundTop, palette.backgroundBottom],
