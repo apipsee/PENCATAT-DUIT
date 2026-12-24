@@ -55,7 +55,7 @@ schemes:
       config: Debug
     test:
       targets:
-        CatatanDuitUITests: [test]
+        CatatanDuitUITests
   CatatanDuit:
     build:
       targets:
@@ -66,4 +66,4 @@ schemes:
       config: Release
     test:
       targets:
-        CatatanDuitUITests: [test]
+        CatatanDuitUITests
