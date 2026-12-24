@@ -22,6 +22,13 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate
 
+      - name: Check source Info.plist is untouched
+        run: |
+          for key in UILaunchScreen UIAppFonts UISupportedInterfaceOrientations UIApplicationSceneManifest LSRequiresIPhoneOS; do
+            /usr/libexec/PlistBuddy -c "Print :$key" Info.plist >/dev/null
+            echo "ok: $key"
+          done
+
       - name: Build unsigned app
         run: |
           xcodebuild \
@@ -34,10 +41,21 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
-      - name: Package IPA
+      - name: Check built Info.plist
         run: |
           APP_PATH="$PWD/build/DerivedData/Build/Products/Release-iphoneos/CatatanDuit.app"
           test -d "$APP_PATH"
+          for key in UILaunchScreen UIAppFonts UISupportedInterfaceOrientations UIApplicationSceneManifest LSRequiresIPhoneOS; do
+            /usr/libexec/PlistBuddy -c "Print :$key" "$APP_PATH/Info.plist" >/dev/null
+            echo "ok: $key"
+          done
+          echo "--- version ---"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP_PATH/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$APP_PATH/Info.plist"
+
+      - name: Package IPA
+        run: |
+          APP_PATH="$PWD/build/DerivedData/Build/Products/Release-iphoneos/CatatanDuit.app"
           rm -rf build/Payload
           mkdir -p build/Payload
           cp -R "$APP_PATH" build/Payload/
@@ -49,4 +67,55 @@ jobs:
         with:
           name: CADUT-unsigned
           path: build/CADUT-unsigned.ipa
+          if-no-files-found: error
+
+  preview:
+    runs-on: macos-15-intel
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: |
+          curl -L --fail --silent --show-error \
+            https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip \
+            -o "$RUNNER_TEMP/xcodegen.zip"
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen-dist"
+          sudo bash "$RUNNER_TEMP/xcodegen-dist/xcodegen/install.sh"
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build for simulator
+        run: |
+          xcodebuild \
+            -project CatatanDuit.xcodeproj \
+            -scheme CatatanDuit \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/SimDerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Run in simulator and capture screenshot
+        run: |
+          UDID=$(xcrun simctl list devices available | grep -E '^[[:space:]]+iPhone' | head -1 | sed -E 's/.*\(([0-9A-Fa-f-]{36})\).*/\1/')
+          echo "Simulator device: $UDID"
+          test -n "$UDID"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          APP_PATH="$PWD/build/SimDerivedData/Build/Products/Debug-iphonesimulator/CatatanDuit.app"
+          test -d "$APP_PATH"
+          xcrun simctl install "$UDID" "$APP_PATH"
+          xcrun simctl launch "$UDID" id.catatan.duit
+          sleep 5
+          mkdir -p preview
+          xcrun simctl io "$UDID" screenshot preview/dashboard.png
+
+      - name: Upload screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulator-preview
+          path: preview/*.png
           if-no-files-found: error

@@ -16,6 +16,7 @@ struct Palette {
     let ink: Color
     let muted: Color
     let purple: Color
+    let purpleFill: Color
     let control: Color
     let stroke: Color
     let expense: Color
@@ -28,6 +29,7 @@ struct Palette {
             ink = .white
             muted = Color(hex: 0xB9AFC7)
             purple = Color(hex: 0xC9A7FF)
+            purpleFill = Color(hex: 0x7C3AED)
             control = Color(hex: 0x251A33)
             stroke = Color.white.opacity(0.12)
             expense = Color(hex: 0xFF7B89)
@@ -38,6 +40,7 @@ struct Palette {
             ink = Color(hex: 0x1D1526)
             muted = Color(hex: 0x756A80)
             purple = Color(hex: 0x7C3AED)
+            purpleFill = Color(hex: 0x7C3AED)
             control = .white
             stroke = Color(hex: 0x6D28D9).opacity(0.14)
             expense = Color(hex: 0xD9485F)
