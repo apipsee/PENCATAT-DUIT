@@ -28,6 +28,7 @@ final class CatatanDuitUITests: XCTestCase {
         let add = app.buttons["add-transaction-button"]
         XCTAssertTrue(add.waitForExistence(timeout: 5))
         XCTAssertTrue(add.isHittable)
+        let rows = app.buttons.matching(identifier: "transaction-row")
         for index in 1...10 {
             add.tap()
             let amount = app.textFields["Contoh: 25000"]
@@ -35,14 +36,14 @@ final class CatatanDuitUITests: XCTestCase {
             amount.tap()
             amount.typeText("\(index * 25000)")
             app.buttons["Simpan"].tap()
-            XCTAssertTrue(app.buttons["transaction-row"].firstMatch.waitForExistence(timeout: 5))
+            XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 5))
         }
 
-        XCTAssertGreaterThanOrEqual(app.buttons["transaction-row"].count, 10)
+        XCTAssertGreaterThanOrEqual(rows.count, 10)
         app.swipeUp()
         app.swipeUp()
 
-        guard let visibleRow = app.buttons["transaction-row"].allElementsBoundByIndex.first(where: { $0.isHittable }) else {
+        guard let visibleRow = rows.allElementsBoundByIndex.first(where: { $0.isHittable }) else {
             XCTFail("No transaction row is tappable after scrolling")
             return
         }
