@@ -61,36 +61,37 @@ struct ContentView: View {
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 Button {
-                        editorTransaction = nil
-                        showingEditor = true
-                    } label: {
-                        Text("＋  Catat transaksi")
-                            .font(.system(size: 16 * scale, weight: .bold))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 17 * scale)
-                            .background(
-                                LinearGradient(colors: [Color(hex: 0x8B5CF6), Color(hex: 0x6D28D9)],
-                                               startPoint: .leading, endPoint: .trailing),
-                                in: RoundedRectangle(cornerRadius: 22 * scale)
-                            )
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 22 * scale)
-                                    .stroke(Color.white.opacity(0.45), lineWidth: 1)
-                            )
-                            .shadow(color: Color(hex: 0x6D28D9).opacity(0.28), radius: 18, y: 10)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("add-transaction-button")
-                    .padding(.horizontal, compact ? 16 : 20)
-                    .frame(width: contentWidth)
-                    .padding(.top, 20)
-                    .padding(.bottom, 12)
-                    .background {
-                        LinearGradient(colors: [palette.backgroundBottom.opacity(0), palette.backgroundBottom],
-                                       startPoint: .top, endPoint: .bottom)
-                            .ignoresSafeArea(edges: .bottom)
-                    }
+                    editorTransaction = nil
+                    showingEditor = true
+                } label: {
+                    Text("＋  Catat transaksi")
+                        .font(.system(size: 16 * scale, weight: .bold))
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 17 * scale)
+                        .background(
+                            LinearGradient(colors: [Color(hex: 0x8B5CF6), Color(hex: 0x6D28D9)],
+                                           startPoint: .leading, endPoint: .trailing),
+                            in: RoundedRectangle(cornerRadius: 22 * scale)
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 22 * scale)
+                                .stroke(Color.white.opacity(0.45), lineWidth: 1)
+                        )
+                        .shadow(color: Color(hex: 0x6D28D9).opacity(0.28), radius: 18, y: 10)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("add-transaction-button")
+                .padding(.horizontal, compact ? 16 : 20)
+                .frame(width: contentWidth)
+                .padding(.top, 20)
+                .padding(.bottom, 12)
+                .background {
+                    LinearGradient(colors: [palette.backgroundBottom.opacity(0), palette.backgroundBottom],
+                                   startPoint: .top, endPoint: .bottom)
+                        .ignoresSafeArea(edges: .bottom)
+                }
+            }
             }
         }
         .sheet(isPresented: $showingEditor) {
