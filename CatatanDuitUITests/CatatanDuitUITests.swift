@@ -38,14 +38,15 @@ final class CatatanDuitUITests: XCTestCase {
             XCTAssertTrue(app.buttons["transaction-row"].firstMatch.waitForExistence(timeout: 5))
         }
 
-        XCTAssertGreaterThan(app.buttons["transaction-row"].count, 1)
+        XCTAssertGreaterThanOrEqual(app.buttons["transaction-row"].count, 10)
         app.swipeUp()
         app.swipeUp()
 
-        let row = app.buttons["transaction-row"].firstMatch
-        XCTAssertTrue(row.exists)
-        XCTAssertTrue(row.isHittable)
-        row.tap()
+        guard let visibleRow = app.buttons["transaction-row"].allElementsBoundByIndex.first(where: { $0.isHittable }) else {
+            XCTFail("No transaction row is tappable after scrolling")
+            return
+        }
+        visibleRow.tap()
         XCTAssertTrue(app.navigationBars["Ubah transaksi"].waitForExistence(timeout: 5))
         app.buttons["Batal"].tap()
 

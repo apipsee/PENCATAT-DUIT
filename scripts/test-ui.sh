@@ -16,10 +16,6 @@ xcodebuild \
   CODE_SIGNING_ALLOWED=NO \
   build
 
-printf '\n--- Generated test scheme ---\n'
-sed -n '1,180p' "$PROJECT/xcshareddata/xcschemes/$TEST_SCHEME.xcscheme"
-printf '\n--- End test scheme ---\n'
-
 RUNTIME_ID=$(xcrun simctl list runtimes --json | python3 -c '
 import json, re, sys
 runtimes = [r for r in json.load(sys.stdin)["runtimes"] if r.get("isAvailable") and r["name"].startswith("iOS ")]
