@@ -1,4 +1,4 @@
-name: Build unsigned iOS
+name: Build CADUT iOS (unsigned)
 
 on:
   push:
